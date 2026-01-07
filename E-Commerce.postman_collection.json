@@ -1,0 +1,1322 @@
+{
+	"info": {
+		"_postman_id": "5c3f0a1f-10cc-4d7c-8390-c22092a5f7d5",
+		"name": "E-Commerce",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48747822",
+		"_collection_link": "https://anurag-verma-e1917c61-1285037.postman.co/workspace/Personal-Workspace~9bde9085-49ca-4539-8aef-6d088124f2a7/collection/48747822-5c3f0a1f-10cc-4d7c-8390-c22092a5f7d5?action=share&source=collection_link&creator=48747822"
+	},
+	"item": [
+		{
+			"name": "authRoutes",
+			"item": [
+				{
+					"name": "productRoutes",
+					"item": [
+						{
+							"name": "create-product",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Premium Chair-8",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "test description",
+											"type": "text"
+										},
+										{
+											"key": "price",
+											"value": "100",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "693013b3ffdc52ac9fa70884",
+											"type": "text"
+										},
+										{
+											"key": "quantity",
+											"value": "1000",
+											"type": "text"
+										},
+										{
+											"key": "is_featured",
+											"value": "true",
+											"type": "text"
+										},
+										{
+											"key": "video_url",
+											"value": "https://www.youtube.com/watch?v=6z6CR29gtds",
+											"type": "text"
+										},
+										{
+											"key": "rating",
+											"value": "5",
+											"type": "text"
+										},
+										{
+											"key": "productImage",
+											"type": "file",
+											"src": "postman-cloud:///1f09aa20-6ff9-4d00-9dc7-8a7bca280f11"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/create-products",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"create-products"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-product",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Agni-4.5",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "is not Intercontinantal description",
+											"type": "text"
+										},
+										{
+											"key": "price",
+											"value": "500",
+											"type": "text"
+										},
+										{
+											"key": "quantity",
+											"value": "800",
+											"type": "text"
+										},
+										{
+											"key": "is_featured",
+											"value": "true",
+											"type": "text"
+										},
+										{
+											"key": "video_url",
+											"value": "video_url",
+											"type": "text"
+										},
+										{
+											"key": "rating",
+											"value": "4.8",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "active",
+											"type": "text"
+										},
+										{
+											"key": "productImage",
+											"type": "file",
+											"src": "postman-cloud:///1f09a9bb-fc7b-44f0-9a5e-65d8f9e6a944",
+											"disabled": true
+										},
+										{
+											"key": "category",
+											"value": "68d6abbfd9820d6727369134",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/update-product/68d7cb4b16e19e5c581131b7",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"update-product",
+										"68d7cb4b16e19e5c581131b7"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-product",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/admin/delete-product/68d6acdad9820d672736914b",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"delete-product",
+										"68d6acdad9820d672736914b"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "orderRoutes",
+					"item": [
+						{
+							"name": "fetch-orders",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/fetch-orders?page=1&status=Cancelled",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"fetch-orders"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "status",
+											"value": "Cancelled"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "order-status",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"status\": \"Delivered\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/orders-status/68dfacb5ff337b015e9fc345",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"orders-status",
+										"68dfacb5ff337b015e9fc345"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-order",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/admin/delete-order/68d52a6b08f4349bab1146b8",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"delete-order",
+										"68d52a6b08f4349bab1146b8"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "dashboard-stats",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/admin/dashboard-stats",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"dashboard-stats"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "categoryRoutes",
+					"item": [
+						{
+							"name": "create-category",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Missiles",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "test description",
+											"type": "text"
+										},
+										{
+											"key": "categoryImage",
+											"type": "file",
+											"src": "postman-cloud:///1f09aa20-6ff9-4d00-9dc7-8a7bca280f11"
+										},
+										{
+											"key": "status",
+											"value": "inactive",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/create-category",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"create-category"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-category",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwZWU3ZmZkYzUyYWM5ZmE3MDg1MiIsImVtYWlsIjoidHJ1ZWFkbWluQGdtYWlsLmNvbSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY0OTIwMDM4LCJleHAiOjE3NjQ5MzQ0Mzh9.gDoryYtcs7k3osRbX7JdK2cq_p3w7qq1tNgVl5lpD-I",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "description",
+											"value": "A wooden Chair crafted from high-quality hardwood, featuring a smooth polished surface and sturdy legs. Its natural grain patterns add warmth and character, making it a versatile choice for dining rooms, offices, or living spaces.",
+											"type": "text"
+										},
+										{
+											"key": "categoryImage",
+											"type": "file",
+											"src": "/C:/Users/Anurag/Downloads/images.jpg"
+										},
+										{
+											"key": "name",
+											"value": "Chair",
+											"type": "text"
+										},
+										{
+											"key": "",
+											"value": "Wooden Crafts",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/admin/update-category/69311e2210e621232e9dc39a",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"update-category",
+										"69311e2210e621232e9dc39a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-category",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/admin/delete-category/68d6ac21d9820d672736913a",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"admin",
+										"delete-category",
+										"68d6ac21d9820d672736913a"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "commonRoutes",
+			"item": [
+				{
+					"name": "product-routes",
+					"item": [
+						{
+							"name": "get-all-products",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/get-all-products",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"get-all-products"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "10",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "desc",
+											"disabled": true
+										},
+										{
+											"key": "priceFrom",
+											"value": "300",
+											"disabled": true
+										},
+										{
+											"key": "priceTo",
+											"value": "500",
+											"disabled": true
+										},
+										{
+											"key": "categoryId",
+											"value": "68df9e5288952120e55f5b5e",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-product",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/get-product/69327603cb753cd323263641",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"get-product",
+										"69327603cb753cd323263641"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "authenticate",
+					"item": [
+						{
+							"name": "register",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Anurag",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "trueadmin@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "1234567",
+											"type": "text"
+										},
+										{
+											"key": "address",
+											"value": "London",
+											"type": "text"
+										},
+										{
+											"key": "phone",
+											"value": "8888888888",
+											"type": "text"
+										},
+										{
+											"key": "profileImage",
+											"type": "file",
+											"src": "postman-cloud:///1f09aa20-6ff9-4d00-9dc7-8a7bca280f11"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/register",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "login",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"trueadmin@gmail.com\",\r\n    \"password\": \"1234567\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/login",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "logout",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/logout",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"logout"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "loginWithGoogle",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"access_token\": \"eyJhbGciOiJSUzI1NiIsImtpZCI6IjE3ZjBmMGYxNGU5Y2FmYTlhYjUxODAxNTBhZTcxNGM5ZmQxYjVjMjYiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI3OTEzODkyNDM5NTUtcW12NzVyNTVjZmM0ZzMyZG1wYXFlajg2N21ub3RxODIuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiI3OTEzODkyNDM5NTUtcW12NzVyNTVjZmM0ZzMyZG1wYXFlajg2N21ub3RxODIuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMDExODAxMjc3MzI1MTE0OTM4MjIiLCJlbWFpbCI6ImFudXJhZy52ZXJtYUBGb25peHRlY2guaW8iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmJmIjoxNzU5Mzk2NzgwLCJuYW1lIjoiQW51cmFnIFZlcm1hIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xWclhNejJiZTlzWnZrQ25JRVkxTkttTGJRRnI0a01ZNTlKYzBub2NNMndPRjB5Zz1zOTYtYyIsImdpdmVuX25hbWUiOiJBbnVyYWciLCJmYW1pbHlfbmFtZSI6IlZlcm1hIiwiaWF0IjoxNzU5Mzk3MDgwLCJleHAiOjE3NTk0MDA2ODAsImp0aSI6Ijk2NjIzNWI5YzM4OGZhNmJmMTdmNGM4YjQ1MGY5OTQ4NDkwMmQzM2YifQ.Z6gHYiiVi6JErCBiIKUN223Y9rjEYKJbvpaVeWLuKlx0ERc1O5Z-tMusWg9wpvx6RSq55XY47J5GzjrMQzf3qMwvecCo9PoHXJS8BJj6i1w3H9CsQv_Dw8ZSFJvali7hbeACqKuJxKwZvpTMFPHb1BlaaPniLcRxo5jqQs5JdH4wlW-KqymoVWzIKbMeEmhr-8l0DqhpaYtLvtY_b10xs_MtFHkcNNsa7DiP039Zq677Ew8oV5XQkfzmstlPMxPIGs0FvScmyjH8luPYm9x7JcUld1INM5mr2jTG7mHPYbo-ALQ20FAV4rgqQiQTQzI9VdFMNd9WJItevXsPZhUI8A\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/google-login",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"google-login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "profile-routes",
+					"item": [
+						{
+							"name": "fetch-profile",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwZWU3ZmZkYzUyYWM5ZmE3MDg1MiIsImVtYWlsIjoidHJ1ZWFkbWluQGdtYWlsLmNvbSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY0OTE0MDEzLCJleHAiOjE3NjQ5Mjg0MTN9.cCtcTJ__V9KIfLrP7Gz9zA8Ml_iS8OFCTfwkHnuKSQg",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/profile",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "change-password",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"password\": \"123456\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/change-password",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-profile",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "trueadmin@gmail.com",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "profileImage",
+											"type": "file",
+											"src": "postman-cloud:///1f09a9bb-fc7b-44f0-9a5e-65d8f9e6a944"
+										},
+										{
+											"key": "name",
+											"value": "trueadmin",
+											"type": "text"
+										},
+										{
+											"key": "address",
+											"value": "Berlin",
+											"type": "text"
+										},
+										{
+											"key": "phone",
+											"value": "9999999999",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "password",
+											"value": "123456",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/update-profile",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "category-routes",
+					"item": [
+						{
+							"name": "get-category",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/get-category/68d7c6d0f4ad66bc3b3d8cd5",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"get-category",
+										"68d7c6d0f4ad66bc3b3d8cd5"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-all-category",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/get-all-categories",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"get-all-categories"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "orderRoutes",
+					"item": [
+						{
+							"name": "fetch-order",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/fetch-order/68d7ccd816e19e5c581131c1",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"fetch-order",
+										"68d7ccd816e19e5c581131c1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fetch-all-orders",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/fetch-all-orders",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"fetch-all-orders"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "userRoutes",
+			"item": [
+				{
+					"name": "ratingReviews",
+					"item": [
+						{
+							"name": "create-review",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"review\": \"Best gift to your neighbour\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/create-review/68df9e7b88952120e55f5b63",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"create-review",
+										"68df9e7b88952120e55f5b63"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-product-reviews",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwZWU3ZmZkYzUyYWM5ZmE3MDg1MiIsImVtYWlsIjoidHJ1ZWFkbWluQGdtYWlsLmNvbSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY0ODQwODA3LCJleHAiOjE3NjQ5MjcyMDd9.Db6F8cqOabvxgC6rwW49m9BTVJvtJ_v87VVMPA4FSC0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/get-product-reviews/69311ad7b299f5b4598d23d8",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"get-product-reviews",
+										"69311ad7b299f5b4598d23d8"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-product-review",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"review\": \"updated review admin\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/update-product-review/68d7dcaf69c7564004b5dcce",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"update-product-review",
+										"68d7dcaf69c7564004b5dcce"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-product-review",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/delete-product-review/68d672a4a6ce82cdc5c12c38",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"delete-product-review",
+										"68d672a4a6ce82cdc5c12c38"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "orderRoutes",
+					"item": [
+						{
+							"name": "place-order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"products\": [\r\n    {\r\n      \"product\": \"68df9e7b88952120e55f5b63\",\r\n      \"quantity\": 4\r\n    },\r\n    {\r\n      \"product\": \"68df9e8988952120e55f5b68\",\r\n      \"quantity\": 2\r\n    }\r\n  ],\r\n  \"address\": \"123 Main Street, New York, NY\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/create-order",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"create-order"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "cancel-order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/cancel-order/68df9f3e88952120e55f5b86",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"cancel-order",
+										"68df9f3e88952120e55f5b86"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "wishlistRoutes",
+					"item": [
+						{
+							"name": "create-wishlist",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"products\": [\r\n        \"68df9e7b88952120e55f5b63\",\r\n        \"68df9e8988952120e55f5b68\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/create-wishlist",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"create-wishlist"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-wishlist",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/get-wishlist",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"get-wishlist"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-wishlist-byid",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/delete-wishlist/68da7ccc0c549c3dab0b4dc7",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"delete-wishlist",
+										"68da7ccc0c549c3dab0b4dc7"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "clear-wishlist",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/clear-wishlist",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"clear-wishlist"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "cartRoutes",
+					"item": [
+						{
+							"name": "get-cart",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/cart",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "add-to-cart",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"product_Id\": \"68df9e7b88952120e55f5b63\",\r\n    \"quantity\": \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/add-to-cart",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"add-to-cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-cart",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"product_Id\": \"68d7c96b825182c5f0612b47\",\r\n    \"quantity\": \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/update-cart",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"update-cart"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "remove-from-cart",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/remove-from-cart/68da2843785b3f6e466be9d9",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"remove-from-cart",
+										"68da2843785b3f6e466be9d9"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "clear-cart",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/user/clear-cart",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"clear-cart"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "chatRoutes",
+					"item": [
+						{
+							"name": "create-chat",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"receiverId\": \"68df9de188952120e55f5b4d\",\r\n    \"orderId\": \"68dfad6e9d5d61e4e8e6892a\",\r\n    \"senderId\": \"68df9e0488952120e55f5b51\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/create-chat",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"create-chat"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Payments",
+					"item": [
+						{
+							"name": "payement-route",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"orderId\": \"68dfad6e9d5d61e4e8e6892a\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{BASE_URL}}/user/create-checkout-session",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"user",
+										"create-checkout-session"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "user-stats",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"product_Id\": \"68da2843785b3f6e466be9d9\",\r\n    \"quantity\": \"1\"\r\n}"
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/user/user-stats",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"user",
+								"user-stats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzAwZWU3ZmZkYzUyYWM5ZmE3MDg1MiIsImVtYWlsIjoidHJ1ZWFkbWluQGdtYWlsLmNvbSIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY2NDk0MDIwLCJleHAiOjE3NjY1MDg0MjB9.yHNbFsrIYLB1avXmyPDLeMgvW1uXlJ9pvFcLGTI-65M",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
